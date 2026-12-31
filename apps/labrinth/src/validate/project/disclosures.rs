@@ -8,6 +8,19 @@ pub(super) fn validate(
     disclosures: Option<&[ProjectDisclosure]>,
 ) -> Vec<ProjectNag> {
     let mut nags = Vec::new();
+    // Modsynth only hosts AI-generated projects, so the AI content disclosure
+    // must be present before a project can be submitted for review.
+    if disclosures.is_some_and(|disclosures| {
+        !disclosures.iter().any(|disclosure| {
+            matches!(disclosure, ProjectDisclosure::AiContent { .. })
+        })
+    }) {
+        nags.push(ProjectNag::new(
+            ProjectNagKind::AiDisclosureRequired,
+            ProjectNagSeverity::Required,
+        ));
+    }
+
     if disclosures.is_some_and(|disclosures| disclosures.is_empty()) {
         let (project_type, _) =
             LegacyProject::get_project_type(&project.project_types);
