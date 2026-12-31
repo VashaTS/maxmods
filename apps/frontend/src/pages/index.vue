@@ -66,7 +66,7 @@
 				<div class="section-header">
 					<div class="section-label green">{{ formatMessage(messages.forPlayersLabel) }}</div>
 					<h2 class="section-tagline">
-						{{ formatMessage(messages.discoverCreationsTagline, { count: PROJECT_COUNT }) }}
+						{{ formatMessage(messages.discoverCreationsTagline) }}
 					</h2>
 					<p class="section-description">
 						{{ formatMessage(messages.playersDescription) }}
@@ -426,8 +426,6 @@ const searchQuery = ref('')
 const sortType = ref('relevance')
 const sortOptions = ['relevance', 'downloads', 'follows', 'updated', 'newest']
 
-const PROJECT_COUNT = 100000
-
 const auth = await useAuth()
 
 const newProjects = homePageProjects?.slice(0, 40) ?? []
@@ -517,7 +515,7 @@ const messages = defineMessages({
 	creatorsDescription: {
 		id: 'landing.section.for-creators.description',
 		defaultMessage:
-			'Give an online home to your creations and reach a massive audience of dedicated players.',
+			'Give an online home to your creations and share them with other players.',
 	},
 	findWhatYouWantHeading: {
 		id: 'landing.feature.search.heading',
@@ -572,7 +570,7 @@ const creatorFeatureMessages = defineMessages({
 	discoveryDescription: {
 		id: 'landing.creator.feature.discovery.description',
 		defaultMessage:
-			'Get your project discovered by thousands of users through search, our home page, Discord server, and more ways to come in the future!',
+			'Get your project discovered through search, our home page, and more ways to come in the future!',
 	},
 	teamManagementTitle: {
 		id: 'landing.creator.feature.team-management.title',
