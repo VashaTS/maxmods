@@ -2685,6 +2685,9 @@
     "message": "For Players"
   },
   "landing.section.for-players.tagline": {
+    "message": "Discover over {count, number} creations"
+  },
+  "landing.section.for-players.tagline.no-count": {
     "message": "Discover community creations"
   },
   "landing.subheading": {
