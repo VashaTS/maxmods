@@ -15,6 +15,9 @@
 			<DatePicker
 				id="create-account-dob"
 				v-model="dateOfBirthModel"
+				name="date_of_birth"
+				autocomplete="bday"
+				alt-format="Y-m-d"
 				wrapper-class="w-full"
 				min-date="1900-01-01"
 				:max-date="maxInputDate"
@@ -48,6 +51,8 @@
 			<Input
 				id="create-account-username"
 				v-model="usernameModel"
+				name="username"
+				autocomplete="username"
 				type="text"
 				:placeholder="formatMessage(messages.usernamePlaceholder)"
 				wrapper-class="w-full"
@@ -81,7 +86,7 @@
 				tabindex="-1"
 				autocomplete="off"
 			/>
-			<label for="create-account-consent">I agree to receive account updates by email</label>
+			<label for="create-account-consent">Leave this box unchecked</label>
 		</div>
 
 		<Button
@@ -225,7 +230,7 @@ const messages = defineMessages({
 	},
 	dateOfBirthPlaceholder: {
 		id: 'auth.create-account.date-of-birth.placeholder',
-		defaultMessage: 'Select your date of birth',
+		defaultMessage: 'YYYY-MM-DD',
 	},
 	dateOfBirthRequiredTitle: {
 		id: 'auth.create-account.date-of-birth.required.title',
