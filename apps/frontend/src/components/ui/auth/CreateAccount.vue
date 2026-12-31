@@ -18,6 +18,7 @@
 				name="date_of_birth"
 				autocomplete="bday"
 				alt-format="Y-m-d"
+				:readonly="false"
 				wrapper-class="w-full"
 				min-date="1900-01-01"
 				:max-date="maxInputDate"
@@ -230,7 +231,7 @@ const messages = defineMessages({
 	},
 	dateOfBirthPlaceholder: {
 		id: 'auth.create-account.date-of-birth.placeholder',
-		defaultMessage: 'YYYY-MM-DD',
+		defaultMessage: 'Date of birth (YYYY-MM-DD)',
 	},
 	dateOfBirthRequiredTitle: {
 		id: 'auth.create-account.date-of-birth.required.title',
